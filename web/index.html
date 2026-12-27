@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break the Bank</title>
+<meta name="description" content="A bank, two servers, and you decide what goes wrong. Seven puzzles about how money really goes missing.">
+<meta property="og:title" content="Break the Bank">
+<meta property="og:description" content="Freeze a server, pull the plug, cut the line. Can you make the money disappear?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theneuralhorizon.github.io/break-the-bank/">
+<meta property="og:image" content="https://theneuralhorizon.github.io/break-the-bank/cover.png">
+<meta property="og:image:alt" content="Break the Bank. Freeze a server. Pull the plug. Make the money disappear.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfe5d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123f36'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23ff5fa2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Rokkitt:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Break the Bank</h1>
+  <nav id="levels" aria-label="Levels"></nav>
+</header>
+
+<main>
+  <section class="brief">
+    <h2 id="name">Loading the bank</h2>
+    <p id="intro">The game is starting. It is about 1 MB.</p>
+    <p class="goal" id="goal" hidden>Your goal: make the money and the receipts disagree.</p>
+  </section>
+
+  <p class="replay" id="replay" hidden>
+    <span>You are watching a replay.</span>
+    <button type="button" id="play-it">Play it yourself</button>
+  </p>
+
+  <section class="floor" id="floor" hidden>
+    <article class="server" id="server-0" aria-label="Server A"></article>
+    <section class="vault" aria-label="The vault">
+      <svg id="rosette" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <div class="money" id="money"></div>
+      <dl class="facts">
+        <div><dt>Lock</dt><dd id="lock"></dd></div>
+        <div><dt>Receipts</dt><dd id="receipts"></dd></div>
+        <div><dt>Clock</dt><dd id="clock"></dd></div>
+      </dl>
+    </section>
+    <article class="server" id="server-1" aria-label="Server B"></article>
+  </section>
+
+  <section class="verdict" id="verdict" hidden tabindex="-1" aria-live="polite"></section>
+
+  <div class="tools" id="tools" hidden>
+    <button type="button" id="undo">Undo</button>
+    <button type="button" id="again">Start over</button>
+    <button type="button" id="hint">Hint</button>
+    <button type="button" id="safe">This bank can’t be broken</button>
+  </div>
+  <p class="hint" id="hint-text" role="status"></p>
+
+  <section class="log" id="log-box" hidden>
+    <h3>What happened</h3>
+    <ol id="log" tabindex="0"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>Nothing here is scripted. Every move runs on <a href="https://github.com/theNeuralHorizon/leaselie">leaselie</a>, a Go library that finds these bugs in real code. The way of playing comes from <a href="https://deadlockempire.github.io/">The Deadlock Empire</a>, and the frozen server from <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann</a>.</p>
+</footer>
+<script src="wasm_exec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
