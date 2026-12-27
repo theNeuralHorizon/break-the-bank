@@ -32,6 +32,8 @@
     <p class="goal" id="goal" hidden>Your goal: make the money and the receipts disagree.</p>
   </section>
 
+  <p class="guide" id="guide" role="status" hidden></p>
+
   <p class="replay" id="replay" hidden>
     <span>You are watching a replay.</span>
     <button type="button" id="play-it">Play it yourself</button>
@@ -58,6 +60,7 @@
     <button type="button" id="again">Start over</button>
     <button type="button" id="hint">Hint</button>
     <button type="button" id="safe">This bank can’t be broken</button>
+    <button type="button" id="sound">Turn sound on</button>
   </div>
   <p class="hint" id="hint-text" role="status"></p>
 
@@ -71,6 +74,8 @@
   <p>Nothing here is scripted. Every move runs on <a href="https://github.com/theNeuralHorizon/leaselie">leaselie</a>, a Go library that finds these bugs in real code. The way of playing comes from <a href="https://deadlockempire.github.io/">The Deadlock Empire</a>, and the frozen server from <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann</a>.</p>
 </footer>
 <script src="wasm_exec.js"></script>
+<script src="guide.js"></script>
+<script src="loss.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

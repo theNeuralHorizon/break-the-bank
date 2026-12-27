@@ -69,6 +69,7 @@ function move(letter) {
   if (next.over && !shared) record(next.broken);
   render();
   if (next.over) $("verdict").focus({ preventScroll: false });
+  if (next.broken) showLoss(...amounts());
 }
 
 function render() {
@@ -76,9 +77,7 @@ function render() {
   const now = levels[level];
   $("name").textContent = `${level + 1}. ${now.name}`;
   $("intro").textContent = now.intro;
-  $("goal").textContent = "savings" in state.money
-    ? "Your goal: make the two accounts add up to anything but $200."
-    : "Your goal: make the money and the receipts disagree.";
+  $("goal").textContent = goal();
   $("levels").replaceChildren(...levels.map((l, i) => {
     const button = make("button", { type: "button", textContent: i + 1, onclick: () => open(i) });
     button.setAttribute("aria-label", `Level ${i + 1}, ${l.name}${isSolved(i) ? ", solved" : ""}`);
@@ -96,6 +95,20 @@ function render() {
   $("safe").disabled = replaying !== 0 || state.broken;
   $("replay").hidden = !shared;
   renderVerdict();
+  renderGuide();
+}
+
+function goal() {
+  if (level === 0) return "Two $10 deposits should bring the account to $120. Make the bank end up with less.";
+  if ("savings" in state.money) return "Your goal: make the two accounts add up to anything but $200.";
+  return "Your goal: make the money and the receipts disagree.";
+}
+
+function renderGuide() {
+  const tip = isSolved(0) || shared ? undefined : guideStep(level, moves);
+  $("guide").hidden = !tip;
+  $("guide").textContent = tip?.text ?? "";
+  if (tip?.at !== undefined) $("server-" + tip.at).querySelector(".run").classList.add("next");
 }
 
 function renderServer(server, i) {
@@ -142,6 +155,12 @@ function renderVault() {
   document.querySelector(".vault").classList.toggle("broken", state.broken);
 }
 
+// amounts returns how much money there should be, and how much there is.
+function amounts() {
+  const actual = Object.values(state.money).reduce((sum, amount) => sum + amount, 0);
+  return [actual - state.off, actual];
+}
+
 function verdictText() {
   const off = Math.abs(state.off);
   if (state.off < 0) return `$${off} is gone`;
@@ -172,7 +191,7 @@ function win(title, detail) {
   const box = $("verdict");
   box.hidden = false;
   box.className = levels[level].safe ? "verdict" : "verdict broken";
-  box.replaceChildren(make("h3", { textContent: title }), make("p", { textContent: levels[level].lesson }), make("p", { textContent: detail }), row);
+  box.replaceChildren(make("h3", { textContent: title }), ...(state.broken ? [tally(...amounts())] : []), make("p", { textContent: levels[level].lesson }), make("p", { textContent: detail }), row);
   if (levels.every((_, i) => isSolved(i))) box.append(...score(row));
 }
 
@@ -276,6 +295,7 @@ function replay(i, text) {
     if (moves.length === text.length) {
       stopReplay();
       render();
+      if (state.broken) showLoss(...amounts());
       return;
     }
     moves = text.slice(0, moves.length + 1);
@@ -315,6 +335,7 @@ globalThis.bankReady = () => {
   $("play-it").onclick = () => open(level);
   $("hint").onclick = () => { $("hint-text").textContent = levels[level].hint; };
   $("safe").onclick = callItSafe;
+  setUpSound($("sound"));
   window.addEventListener("hashchange", follow);
   follow();
 };
