@@ -1,12 +1,16 @@
 # Break the Bank
 
+[![ci](https://github.com/theNeuralHorizon/break-the-bank/actions/workflows/ci.yml/badge.svg)](https://github.com/theNeuralHorizon/break-the-bank/actions/workflows/ci.yml)
+
 A browser game where you are the thing that goes wrong.
 
 A bank runs on two servers. You choose which one runs next, and you can freeze it, pull its plug or cut its line. Make the money disappear. There are seven banks, and each one fixes the hole you used in the last.
 
 **Play it: https://theneuralhorizon.github.io/break-the-bank/**
 
-![Break the Bank](web/cover.png)
+![A replay of level 2: server A is frozen after it reads $100, server B reads $100 too, and both write $110](docs/level-2.gif)
+
+That replay gives away level 2. The other six are yours.
 
 You don't need to know how to code. If you do, these are real bugs: lost updates, locks that run out, checks that go stale, half-finished transfers and double charges.
 
@@ -43,7 +47,7 @@ go test ./...
 
 A game is only a string of moves. Undo removes the last letter, and a replay link holds the whole string.
 
-To add a level, write its program, add it to `Levels`, and run the tests. They fail with the shortest solution if `Best` is wrong.
+Want to add a bank? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
 
