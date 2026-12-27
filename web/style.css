@@ -42,6 +42,9 @@ button:disabled { opacity: .4; cursor: default; }
 .goal { font-weight: 700; }
 .replay { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 16px; }
 
+.guide { margin: 0 0 16px; padding: 12px 14px; max-width: 68ch; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--note); font-weight: 600; }
+.moves .run.next { outline: 3px solid var(--chaos); outline-offset: 3px; }
+
 .floor { display: grid; grid-template-columns: 1fr minmax(250px, .9fr) 1fr; gap: 16px; align-items: stretch; }
 .server { background: var(--note); border: 1.5px solid var(--ink); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .server header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -78,6 +81,11 @@ button:disabled { opacity: .4; cursor: default; }
 .verdict { margin-top: 16px; padding: 18px; border-radius: 6px; border: 1.5px solid var(--ink); background: var(--note); }
 .verdict.broken { background: var(--chaos); border-color: var(--chaos); color: #fff; }
 .verdict h3 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 12px 0; }
+.tally dt { font-weight: 600; }
+.tally dd { margin: 0; font: 800 clamp(2.4rem, 8vw, 3.6rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.tally .expected { text-decoration: line-through; text-decoration-thickness: 3px; }
+.banknote { position: fixed; z-index: 5; width: 44px; height: 22px; display: grid; place-content: center; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--note); color: var(--ink); font: 800 .9rem/1 var(--display); pointer-events: none; }
 .verdict p { max-width: 68ch; margin: 8px 0 0; }
 .verdict .row, .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .verdict pre { font: 600 1.1rem/1.6 var(--body); margin: 10px 0 0; }
