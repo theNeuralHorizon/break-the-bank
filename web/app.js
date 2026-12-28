@@ -38,6 +38,16 @@ function record(solved) {
   }
 }
 
+// countPlay counts what this visitor did themselves, not what a replay did.
+function countPlay(solved) {
+  const bank = `bank-${level + 1}`;
+  stat("played");
+  stat(`${bank}-played`);
+  if (!solved) return;
+  stat(`${bank}-solved`);
+  if (levels.every((_, i) => isSolved(i))) stat("finished-all");
+}
+
 const isSolved = (i) => typeof progress[i]?.moves === "string";
 
 function make(tag, props = {}, ...children) {
@@ -67,6 +77,7 @@ function move(letter) {
   moves += letter;
   state = next;
   if (next.over && !shared) record(next.broken);
+  if (!shared) countPlay(next.broken);
   render();
   if (next.over) $("verdict").focus({ preventScroll: false });
   if (next.broken) showLoss(...amounts());
@@ -187,7 +198,7 @@ function win(title, detail) {
   const row = make("div", { className: "row" });
   const last = level === levels.length - 1;
   if (!last) row.append(make("button", { type: "button", textContent: "Next bank", onclick: () => open(level + 1) }));
-  if (moves) row.append(make("button", { type: "button", textContent: "Copy a link to this replay", onclick: (e) => copy(link(level, moves), e.target) }));
+  if (moves) row.append(make("button", { type: "button", textContent: "Copy a link to this replay", onclick: (e) => { stat("shared-replay"); copy(link(level, moves), e.target); } }));
   const box = $("verdict");
   box.hidden = false;
   box.className = levels[level].safe ? "verdict" : "verdict broken";
@@ -199,10 +210,12 @@ function callItSafe() {
   const now = levels[level];
   if (!now.safe) {
     if (!state.over) record(false);
+    countPlay(false);
     $("hint-text").textContent = "It can be broken. " + now.hint;
     return;
   }
   record(true);
+  countPlay(true);
   render();
   win("Correct. This one holds", `We tried ${now.best.toLocaleString("en")} different attacks, using each tool up to twice. None of them worked.`);
   $("verdict").focus();
@@ -228,8 +241,8 @@ function score(row) {
   const first = levels.filter((_, i) => progress[i].tries === 1).length;
   const text = `Break the Bank ${levels.length}/${levels.length}\n${marks}\n${first} on the first try\n${link(0, "")}`;
   row.append(
-    make("button", { type: "button", textContent: "Copy my score", onclick: (e) => copy(text, e.target) }),
-    make("button", { type: "button", textContent: "Save my score as a picture", onclick: () => picture(first) }));
+    make("button", { type: "button", textContent: "Copy my score", onclick: (e) => { stat("shared-score"); copy(text, e.target); } }),
+    make("button", { type: "button", textContent: "Save my score as a picture", onclick: () => { stat("shared-score"); picture(first); } }));
   return [make("pre", { textContent: `${marks}\nAll ${levels.length} solved, ${first} on the first try` })];
 }
 
@@ -291,6 +304,7 @@ function stopReplay() {
 function replay(i, text) {
   open(i, { quiet: true });
   shared = true;
+  stat("watched-replay");
   const next = () => {
     if (moves.length === text.length) {
       stopReplay();
@@ -348,6 +362,7 @@ async function boot() {
 
 boot().catch((error) => {
   console.error(error);
+  stat("failed-to-load");
   $("name").textContent = "The bank did not open";
   $("intro").textContent = "The game could not load. Check your connection and reload the page.";
 });

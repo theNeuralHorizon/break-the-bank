@@ -23,6 +23,7 @@ A replay link has one digit for the level, so there is room for nine.
 gofmt -l .
 go vet ./...
 go test ./...
+node --test stats_test.mjs
 sh build.sh
 ```
 
