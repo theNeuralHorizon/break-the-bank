@@ -33,6 +33,7 @@ Then open http://localhost:8123.
 
 ```bash
 go test ./...
+node --test stats_test.mjs
 ```
 
 ## How it fits together
@@ -52,7 +53,8 @@ Want to add a bank? See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Limits
 
 - Two servers, one lock and one database. The lock service and the database never fail.
-- Your progress stays in your browser. There are no accounts and no tracking code. The fonts come from Google Fonts.
+- Your progress stays in your browser, and there are no accounts. The fonts come from Google Fonts.
+- Visits and plays are counted with [GoatCounter](https://www.goatcounter.com/help/gdpr): country, browser, screen size, the site you came from, and which banks were played and solved. It sets no cookies and does not store IP addresses. If you host your own copy, change `SITE` in `web/stats.js` to your GoatCounter name, or empty it to count nothing.
 
 ## Thanks
 

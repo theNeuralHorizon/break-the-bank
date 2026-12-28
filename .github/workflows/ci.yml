@@ -19,6 +19,7 @@ jobs:
       - run: GOOS=js GOARCH=wasm go vet ./cmd/wasm
       - run: go test -race -cover ./...
       - run: for f in web/*.js; do node --check "$f"; done
+      - run: node --test stats_test.mjs
       - run: sh build.sh
       - uses: actions/upload-pages-artifact@v5
         with:
